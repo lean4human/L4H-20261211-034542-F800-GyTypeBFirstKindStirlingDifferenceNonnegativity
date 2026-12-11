@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034542-F800-GyTypeBFirstKindStirlingDifferenceNonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use Gy’s type B input $x_i(q)=\\sum_{d=0}^{i}q^{2d}$ for $i\\ge 1$. For each admissible triple, form the elementary symmetric polynomial difference\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n={}& e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n &-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$\n\nThe conjecture is that $[q^k]E_x^{n,p,j}(q)\\ge 0$ for every $k\\in\\mathbb{Z}_{\\ge 0}$ and every admissible triple. Equivalently, the difference has nonnegative integer coefficients.",
+          "title": "Gy’s coefficient nonnegativity conjecture for first-kind type B Stirling triple-product differences",
+          "value": "The conjecture asks for a coefficientwise comparison of two products of three elementary symmetric polynomials on prefixes of the specified type B sequence."
+        },
+        "zh": {
+          "statement": "取 Gy 给出的 B 型输入 $x_i(q)=\\sum_{d=0}^{i}q^{2d}$，其中 $i\\ge 1$。对每组满足下列条件的参数，作基本对称多项式差式\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n={}& e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n &-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$\n\n猜想断言，对每组满足条件的参数及每个 $k\\in\\mathbb{Z}_{\\ge 0}$，均有 $[q^k]E_x^{n,p,j}(q)\\ge 0$。等价地，该差式的所有系数都是非负整数。",
+          "title": "Gy 的 B 型第一类斯特林三重积差式系数非负性猜想",
+          "value": "该猜想逐项比较两个三重积的系数。每个因子都是在指定 B 型序列的有限前缀上取值的基本对称多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "Section 5, printed page 15, first sentence after Conjecture 5.2, first-kind case. Section 3, printed page 5, defines the elementary symmetric polynomials and their input prefixes.",
+        "path": "README.md",
+        "prior_credit": "René Gy proposed the type B analogue and specified its even-power input.",
+        "revision": "1f748dd1c23c900106538fa91d24d454e2f00a62",
+        "sha256": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47"
+      },
+      "state": "preparing",
+      "target_digest": "f9cc5471cd5ce28299e6ea93d767d4c5b623b91e1b3f13ab60d6a94e85abecc7"
+    }
+  }
 }
