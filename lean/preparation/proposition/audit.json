@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The summand at zero is the constant one. The first term used by a prefix is one plus the square of q.",
+      "clause": "type-b-input",
+      "conclusion": "The sum gives one copy of each even power from zero through twice the sequence index, with integer coefficients.",
+      "definitions": "The polynomial variable represents the indeterminate q. A finite range of size one more than the index includes the final summation index.",
+      "dependencies": "Mathlib finite sums, natural exponents and the integer polynomial variable express the prescribed sequence.",
+      "hypotheses": "Gy specifies the even-power input explicitly. Lean fixes the input before universally quantifying the comparison indices.",
+      "nonvacuity": "The first term of the positive-index prefix is a concrete nonzero polynomial, and every admissible triple uses the specified sequence.",
+      "quantifiers": "Each selected sequence term has a positive integer index. The sum ranges through every integer from zero up to and including that index.",
+      "scope_and_credit": "René Gy gives the even-power input when proposing the type B analogue after Conjecture 5.2 on printed page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index set is empty at length zero. A prefix of length one uses only the first term.",
+      "clause": "prefix-indexing",
+      "conclusion": "The substitution evaluates the chosen symmetric polynomial on the first through the last term of the specified prefix.",
+      "definitions": "Evaluation sends each finite index to the sequence term whose index is one greater than its underlying natural number.",
+      "dependencies": "Mathlib finite types encode the bounded index set and multivariate evaluation substitutes the indexed polynomials.",
+      "hypotheses": "The finite index bound makes the shifted index range from one to the prefix length, inclusive.",
+      "nonvacuity": "At length two, the two finite indices select the first and second terms of the type B sequence.",
+      "quantifiers": "The length is a natural number. Finite tuple indices start at zero and are shifted by one before accessing the input.",
+      "scope_and_credit": "Gy defines the prefix beginning at the first term in Section 3, which sets the input indexing for Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero, the empty subset gives the unit. A degree larger than the prefix length gives an empty sum and therefore zero.",
+      "clause": "elementary-symmetric-polynomial",
+      "conclusion": "Evaluating the elementary symmetric polynomial substitutes the input polynomials for its variables and sums the indicated products.",
+      "definitions": "The elementary symmetric polynomial in Mathlib uses squarefree monomials, each indexed by a subset of the given size.",
+      "dependencies": "The encoding uses Mathlib elementary symmetric polynomials and evaluation into the integer polynomial ring.",
+      "hypotheses": "The subset lies within the chosen finite prefix. The degree and the prefix length may each be zero.",
+      "nonvacuity": "At degree one on a nonempty prefix the result is the sum of the terms. At degree two on a prefix of length two it is their product.",
+      "quantifiers": "The prefix length and the degree are natural numbers. The sum runs over all subsets of the prefix of the indicated cardinality.",
+      "scope_and_credit": "Gy recalls the elementary symmetric polynomial in Section 3. Its subset interpretation agrees with recurrence 3.1 and generating identity 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices are allowed. Both prefix lengths for which a predecessor is used are at least one.",
+      "clause": "admissible-triples",
+      "conclusion": "Every triple meeting these conditions is subject to the coefficientwise assertion about its associated difference.",
+      "definitions": "Three weak inequalities express the paper’s chained order. The natural differences use the larger index as minuend.",
+      "dependencies": "The chain guarantees that natural subtraction agrees with ordinary subtraction on the stated degree differences and predecessor lengths.",
+      "hypotheses": "The third index is at least one, the second is at least the third, and the first is at least the second.",
+      "nonvacuity": "The triple of three ones and the strict triple three, two and one each meet the hypotheses.",
+      "quantifiers": "Lean quantifies over all three natural indices. Every integer triple satisfying the paper’s chain consists of natural numbers.",
+      "scope_and_credit": "Conjectures 5.1 and 5.2 in Section 5 give the same chain, which is kept for the type B analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the middle and last indices coincide, the middle factors are units and the remaining factors commute. When the first and middle coincide, the first factors are units and the remaining factors commute.",
+      "clause": "ordered-triple-product-difference",
+      "conclusion": "The first product uses the first index, the second index and the predecessor of the first as prefix lengths. The subtracted product uses the predecessors of the first and second, followed by the first index.",
+      "definitions": "Both products use the degree differences first minus second, second minus third, and first minus third, in that order.",
+      "dependencies": "The difference uses subtraction in the integer polynomial ring, so coefficient comparisons refer to the signed difference of the two products.",
+      "hypotheses": "Each term is evaluated on the fixed input sequence. The chain makes the degree differences and predecessor lengths nonnegative.",
+      "nonvacuity": "At the strict triple three, two and one, the degree-one and degree-two factors use distinct prefixes and the difference is nonzero.",
+      "quantifiers": "The difference is formed for each admissible triple before the coefficient index is selected.",
+      "scope_and_credit": "The order of terms comes from Gy’s first display of Conjecture 5.1 and the first-kind expression in Conjecture 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficients beyond the degree are zero. All odd exponents also have zero coefficients because each input is a polynomial in the square of the variable.",
+      "clause": "coefficientwise-nonnegativity",
+      "conclusion": "The coefficient of the positive product minus the subtracted product is at least zero, as required by the paper’s coefficientwise order.",
+      "definitions": "The coefficient function returns the integer multiplying the power with the requested exponent in the difference.",
+      "dependencies": "The input and the difference stay in the integer polynomial ring. The comparison is therefore between integers.",
+      "hypotheses": "The given sequence and triple determine the polynomial, and the coefficient index is universally quantified.",
+      "nonvacuity": "For the strict triple three, two and one, exponent four gives coefficient two. The quantifier includes this exponent and the constant term.",
+      "quantifiers": "For every admissible triple the coefficient index ranges over all natural numbers, including zero and indices beyond the degree.",
+      "scope_and_credit": "Gy’s first-kind type B analogue concerns coefficientwise nonnegativity. The adjacent-coefficient log-concavity question is separately posed on printed page 16.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8eb8dbacb5adf28cd19b02f997de2fdc8f70f8c9b595ce754325416f9ad2534",
+  "repository": "lean4human/L4H-20261211-034542-F800-GyTypeBFirstKindStirlingDifferenceNonnegativity",
+  "reviewer_operation": "site-review-2YlmdnkMjTMZWl8MhDsO1JyBkw3Qpoag9JbbsV1AasY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "René Gy proposes the type B analogue in the first sentence after Conjecture 5.2 on printed page 15. Conjecture 5.2 gives the range of the indices and the coefficientwise comparison. Its first-kind case uses the elementary difference displayed in Conjecture 5.1. Section 3 fixes the prefix and elementary symmetric polynomial conventions. The recurrence on page 5 and the generating product on page 6 fix the degree of each monomial in that polynomial. The six anchored clauses account for the even-power input, prefix indexing, elementary symmetric polynomials, admissible triples, order of subtraction and every coefficient. The other type B branch uses complete homogeneous symmetric polynomials. The question on printed page 16 asks about log-concavity of coefficient sequences for general inputs.",
+  "source_digest": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47",
+  "target_id": "proposition"
+}

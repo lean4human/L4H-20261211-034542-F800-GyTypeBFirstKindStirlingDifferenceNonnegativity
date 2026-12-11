@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use Gy’s type B input $x_i(q)=\\sum_{d=0}^{i}q^{2d}$ for $i\\ge 1$.",
+      "id": "type-b-input",
+      "lean_fragment": "  let x : ℕ → Polynomial ℤ := fun i =>\n    (Finset.range (i + 1)).sum (fun d => (Polynomial.X : Polynomial ℤ) ^ (2 * d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 0$, let $X_m=(x_1(q),\\ldots,x_m(q))$, with $X_0$ the empty tuple.",
+      "id": "prefix-indexing",
+      "lean_fragment": "  let e : ℕ → ℕ → Polynomial ℤ := fun m d =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℤ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\ge 0$, set\n$$\ne_d(X_m)=\\sum_{\\substack{I\\subseteq\\{1,\\ldots,m\\}\\\\ |I|=d}}\\ \\prod_{i\\in I}x_i(q).\n$$\nIn particular, $e_0(X_m)=1$ and $e_d(X_m)=0$ if $d>m$.",
+      "id": "elementary-symmetric-polynomial",
+      "lean_fragment": "  let e : ℕ → ℕ → Polynomial ℤ := fun m d =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℤ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q$ be an indeterminate and let $n,p,j$ be integers with $1\\le j\\le p\\le n$.",
+      "id": "admissible-triples",
+      "lean_fragment": "  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each admissible triple, form the elementary symmetric polynomial difference\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n={}& e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n &-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$",
+      "id": "ordered-triple-product-difference",
+      "lean_fragment": "    let difference : Polynomial ℤ :=\n      e n (n - p) * e p (p - j) * e (n - 1) (n - j) -\n        e (n - 1) (n - p) * e (p - 1) (p - j) * e n (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that $[q^k]E_x^{n,p,j}(q)\\ge 0$ for every $k\\in\\mathbb{Z}_{\\ge 0}$ and every admissible triple. Equivalently, the difference has nonnegative integer coefficients.",
+      "id": "coefficientwise-nonnegativity",
+      "lean_fragment": "    ∀ k : ℕ, 0 ≤ difference.coeff k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f748dd1c23c900106538fa91d24d454e2f00a62",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement evaluates elementary symmetric polynomials on the prescribed prefixes and asks whether every coefficient of the ordered triple-product difference is nonnegative for every admissible index triple.",
+      "credit": "René Gy proposed the type B analogue and specified its input in Section 5 of On Certain Products of Three Stirling Numbers, published in Integers in 2026.",
+      "motivation": "Gy asks whether the coefficientwise inequality between two triple products of elementary symmetric polynomials persists for his even-power type B Stirling input.",
+      "statement": "Use Gy’s type B input $x_i(q)=\\sum_{d=0}^{i}q^{2d}$ for $i\\ge 1$. For each admissible triple, form the elementary symmetric polynomial difference\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n={}& e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n &-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$\n\nThe conjecture is that $[q^k]E_x^{n,p,j}(q)\\ge 0$ for every $k\\in\\mathbb{Z}_{\\ge 0}$ and every admissible triple. Equivalently, the difference has nonnegative integer coefficients.",
+      "title": "Gy’s coefficient nonnegativity conjecture for first-kind type B Stirling triple-product differences"
+    },
+    "zh": {
+      "contribution": "形式命题在指定的有限前缀上计算基本对称多项式，对每组符合条件的三个指标，要求按原文顺序相减所得多项式的每项系数非负。",
+      "credit": "René Gy 在二〇二六年发表于 Integers 的《论某些三个斯特林数的乘积》第五节提出 B 型类比，并给出这一类比所用的偶次幂输入序列。",
+      "motivation": "Gy 提出在指定的偶次幂 B 型斯特林输入下，两个基本对称多项式三重积之间是否仍成立逐系数不等式。",
+      "statement": "取 Gy 给出的 B 型输入 $x_i(q)=\\sum_{d=0}^{i}q^{2d}$，其中 $i\\ge 1$。对每组满足下列条件的参数，作基本对称多项式差式\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n={}& e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n &-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}\n$$\n\n猜想断言，对每组满足条件的参数及每个 $k\\in\\mathbb{Z}_{\\ge 0}$，均有 $[q^k]E_x^{n,p,j}(q)\\ge 0$。等价地，该差式的所有系数都是非负整数。",
+      "title": "Gy 的 B 型第一类斯特林三重积差式系数非负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034542-F800-GyTypeBFirstKindStirlingDifferenceNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The empty subset gives one at degree zero. Equality of either pair of adjacent indices makes the products coincide, and coefficients beyond the degree are zero.",
+    "correspondence": {
+      "conclusion": "Every coefficient of the first-kind ordered triple-product difference is nonnegative for each admissible index triple.",
+      "correspondence": "The paper and Lean have the same prefix lengths and elementary degrees in both products, the same order of subtraction, and the same range of coefficient indices.",
+      "definitions": "Take the even powers from degree zero through twice the sequence index. The finite prefix starts at the first term. The elementary symmetric polynomial sums products over subsets of the required size.",
+      "hypotheses": "The polynomial variable is formal. The three integer indices are weakly increasing from the third through the first, with the third at least one.",
+      "reviewer": "site-review-2YlmdnkMjTMZWl8MhDsO1JyBkw3Qpoag9JbbsV1AasY",
+      "scope": "The registered conjecture is the first-kind case of Gy’s explicit type B analogue. The complete homogeneous case and the coefficient log-concavity question have their own source coordinates.",
+      "source_statement": "Section 5, printed page 15, first sentence after Conjecture 5.2, with the first-kind term order and the elementary difference displayed in Conjecture 5.1."
+    },
+    "dependencies": "The target imports Mathlib and uses finite sums, elementary symmetric polynomials, their evaluation on prefixes, and coefficients of univariate integer polynomials.",
+    "domains": "Lean uses natural numbers for lengths, degrees, admissible indices and exponents. The input, products and difference are polynomials with integer coefficients.",
+    "nonvacuity": "The admissible strict triple three, two and one gives a nonzero difference. The assertion also includes the constant coefficient and equality cases.",
+    "preparer": "site-publication-1f748dd1c23c900106538fa91d24d454e2f00a62",
+    "reviewer": "site-review-2YlmdnkMjTMZWl8MhDsO1JyBkw3Qpoag9JbbsV1AasY",
+    "source_sha256": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47",
+    "target_digest": "f9cc5471cd5ce28299e6ea93d767d4c5b623b91e1b3f13ab60d6a94e85abecc7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed page 15, first sentence after Conjecture 5.2, first-kind case. Section 3, printed page 5, defines the elementary symmetric polynomials and their input prefixes.",
+    "path": "README.md",
+    "prior_credit": "René Gy proposed the type B analogue and specified its even-power input.",
+    "revision": "1f748dd1c23c900106538fa91d24d454e2f00a62",
+    "sha256": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47"
+  },
+  "source_digest": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47",
+  "sources": {
+    "README.md": {
+      "sha256": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let x : ℕ → Polynomial ℤ := fun i =>\n    (Finset.range (i + 1)).sum (fun d => (Polynomial.X : Polynomial ℤ) ^ (2 * d))\n  let e : ℕ → ℕ → Polynomial ℤ := fun m d =>\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℤ) d)\n  ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n    let difference : Polynomial ℤ :=\n      e n (n - p) * e p (p - j) * e (n - 1) (n - j) -\n        e (n - 1) (n - p) * e (p - 1) (p - j) * e n (n - j)\n    ∀ k : ℕ, 0 ≤ difference.coeff k\n",
+    "state": "preparing",
+    "target_digest": "f9cc5471cd5ce28299e6ea93d767d4c5b623b91e1b3f13ab60d6a94e85abecc7"
+  },
+  "target_id": "proposition"
+}
