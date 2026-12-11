@@ -24,6 +24,30 @@
           "value": "该猜想逐项比较两个三重积的系数。每个因子都是在指定 B 型序列的有限前缀上取值的基本对称多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty subset gives one at degree zero. Equality of either pair of adjacent indices makes the products coincide, and coefficients beyond the degree are zero.",
+        "correspondence": {
+          "conclusion": "Every coefficient of the first-kind ordered triple-product difference is nonnegative for each admissible index triple.",
+          "correspondence": "The paper and Lean have the same prefix lengths and elementary degrees in both products, the same order of subtraction, and the same range of coefficient indices.",
+          "definitions": "Take the even powers from degree zero through twice the sequence index. The finite prefix starts at the first term. The elementary symmetric polynomial sums products over subsets of the required size.",
+          "hypotheses": "The polynomial variable is formal. The three integer indices are weakly increasing from the third through the first, with the third at least one.",
+          "reviewer": "site-review-2YlmdnkMjTMZWl8MhDsO1JyBkw3Qpoag9JbbsV1AasY",
+          "scope": "The registered conjecture is the first-kind case of Gy’s explicit type B analogue. The complete homogeneous case and the coefficient log-concavity question have their own source coordinates.",
+          "source_statement": "Section 5, printed page 15, first sentence after Conjecture 5.2, with the first-kind term order and the elementary difference displayed in Conjecture 5.1."
+        },
+        "dependencies": "The target imports Mathlib and uses finite sums, elementary symmetric polynomials, their evaluation on prefixes, and coefficients of univariate integer polynomials.",
+        "domains": "Lean uses natural numbers for lengths, degrees, admissible indices and exponents. The input, products and difference are polynomials with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "694d51ea904e25b50a57351bfad01368c5d041949d25ce9f8e5f8063902360c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8eb8dbacb5adf28cd19b02f997de2fdc8f70f8c9b595ce754325416f9ad2534"
+        },
+        "nonvacuity": "The admissible strict triple three, two and one gives a nonzero difference. The assertion also includes the constant coefficient and equality cases.",
+        "preparer": "site-publication-1f748dd1c23c900106538fa91d24d454e2f00a62",
+        "reviewer": "site-review-2YlmdnkMjTMZWl8MhDsO1JyBkw3Qpoag9JbbsV1AasY",
+        "source_sha256": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47",
+        "target_digest": "f9cc5471cd5ce28299e6ea93d767d4c5b623b91e1b3f13ab60d6a94e85abecc7"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "1f748dd1c23c900106538fa91d24d454e2f00a62",
         "sha256": "e0f49f608488863efc521d03a23f8d15847938ac2b8dcfe3efd43ab858d7da47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9cc5471cd5ce28299e6ea93d767d4c5b623b91e1b3f13ab60d6a94e85abecc7"
     }
   }
